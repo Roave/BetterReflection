@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2b94fc919df9b2df5ce8481cca01f4c8",
+    "content-hash": "198100b0d835d6d8d8dd5f505b51653f",
     "packages": [
         {
             "name": "jetbrains/phpstorm-stubs",
