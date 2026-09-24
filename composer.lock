@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "198100b0d835d6d8d8dd5f505b51653f",
+    "content-hash": "ab3ab9405da47b25e21858e6ecde8fd5",
     "packages": [
         {
             "name": "jetbrains/phpstorm-stubs",
@@ -186,23 +186,23 @@
         },
         {
             "name": "boundwize/structarmed",
-            "version": "0.17.12",
+            "version": "0.18.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/boundwize/structarmed.git",
-                "reference": "05a625da831db09d581f37357682d6cbce4db603"
+                "reference": "21d20e29234b4b106718639a12dc3dd343d2e05b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/boundwize/structarmed/zipball/05a625da831db09d581f37357682d6cbce4db603",
-                "reference": "05a625da831db09d581f37357682d6cbce4db603",
+                "url": "https://api.github.com/repos/boundwize/structarmed/zipball/21d20e29234b4b106718639a12dc3dd343d2e05b",
+                "reference": "21d20e29234b4b106718639a12dc3dd343d2e05b",
                 "shasum": ""
             },
             "require": {
                 "boundwize/jsonrecast": "^1.0",
                 "composer-runtime-api": "^2.0",
                 "fidry/cpu-core-counter": "^1.3",
-                "nikic/php-parser": "^5.8",
+                "nikic/php-parser": "^5.9",
                 "php": "^8.2"
             },
             "require-dev": {
@@ -252,7 +252,7 @@
             ],
             "support": {
                 "issues": "https://github.com/boundwize/structarmed/issues",
-                "source": "https://github.com/boundwize/structarmed/tree/0.17.12"
+                "source": "https://github.com/boundwize/structarmed/tree/0.18.11"
             },
             "funding": [
                 {
@@ -260,8 +260,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-20T13:16:10+00:00",
-            "published-time": "2026-09-20T13:16:41+00:00"
+            "time": "2026-10-04T10:04:54+00:00",
+            "published-time": "2026-10-04T10:05:21+00:00"
         },
         {
             "name": "doctrine/annotations",
