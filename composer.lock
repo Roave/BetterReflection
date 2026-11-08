@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8665e4a31140bc0d160225a085ff04c7",
+    "content-hash": "894f3a1ce1b40f49ec3d8b64b47722eb",
     "packages": [
         {
             "name": "jetbrains/phpstorm-stubs",
@@ -186,16 +186,16 @@
         },
         {
             "name": "boundwize/structarmed",
-            "version": "0.19.10",
+            "version": "0.21.30",
             "source": {
                 "type": "git",
                 "url": "https://github.com/boundwize/structarmed.git",
-                "reference": "2733bae2c04254cb36f08cf96c3cd56bc4cb62a8"
+                "reference": "5c7594f1de086f795a3e62f6a1e06cf87a14352d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/boundwize/structarmed/zipball/2733bae2c04254cb36f08cf96c3cd56bc4cb62a8",
-                "reference": "2733bae2c04254cb36f08cf96c3cd56bc4cb62a8",
+                "url": "https://api.github.com/repos/boundwize/structarmed/zipball/5c7594f1de086f795a3e62f6a1e06cf87a14352d",
+                "reference": "5c7594f1de086f795a3e62f6a1e06cf87a14352d",
                 "shasum": ""
             },
             "require": {
@@ -252,7 +252,7 @@
             ],
             "support": {
                 "issues": "https://github.com/boundwize/structarmed/issues",
-                "source": "https://github.com/boundwize/structarmed/tree/0.19.10"
+                "source": "https://github.com/boundwize/structarmed/tree/0.21.30"
             },
             "funding": [
                 {
@@ -260,8 +260,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-26T15:02:09+00:00",
-            "published-time": "2026-10-26T15:02:38+00:00"
+            "time": "2026-11-22T00:59:45+00:00",
+            "published-time": "2026-11-22T01:00:10+00:00"
         },
         {
             "name": "doctrine/annotations",
