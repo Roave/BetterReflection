@@ -95,10 +95,10 @@ PHP;
         $reflector        = $betterReflection->reflector();
 
         // Trying to locate the most obscure identifier, so it's not loaded by EvaledCodeSourceLocator
-        $reflection = $sourceLocator->locateIdentifier($reflector, new Identifier('confirm_pdo_ibm_compiled', new IdentifierType(IdentifierType::IDENTIFIER_FUNCTION)));
+        $reflection = $sourceLocator->locateIdentifier($reflector, new Identifier('xdiff_file_bdiff', new IdentifierType(IdentifierType::IDENTIFIER_FUNCTION)));
 
         self::assertInstanceOf(ReflectionFunction::class, $reflection);
-        self::assertSame('confirm_pdo_ibm_compiled', $reflection->getName());
+        self::assertSame('xdiff_file_bdiff', $reflection->getName());
     }
 
     public function testSourceLocatorCanLocateEvaledIdentifier(): void

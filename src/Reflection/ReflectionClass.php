@@ -617,7 +617,10 @@ class ReflectionClass implements Reflection
      */
     private function addEnumMethods(EnumNode $node, array $methods): array
     {
-        $internalLocatedSource = new InternalLocatedSource('', $this->getName(), 'Core');
+        // Enum cannot be anonymous, so the name is always known
+        assert($this->name !== null);
+
+        $internalLocatedSource = new InternalLocatedSource('', $this->name, 'Core');
         $createMethod          = function (string $name, array $params, Node\Identifier|Node\NullableType $returnType) use ($internalLocatedSource): ReflectionMethod {
             assert($name !== '');
 
@@ -945,7 +948,8 @@ class ReflectionClass implements Reflection
         };
 
         if ($node instanceof InterfaceNode) {
-            $interfaceName = $this->getName();
+            // Interface cannot be anonymous, so the name is always known
+            $interfaceName = $this->name;
             if ($interfaceName === 'UnitEnum') {
                 $properties['name'] = $createProperty('name', new Node\Identifier('string'));
             }
