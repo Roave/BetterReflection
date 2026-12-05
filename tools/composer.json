@@ -4,7 +4,7 @@
         "infection/infection": "^0.35.15",
         "phpstan/phpstan": "^2.4.0",
         "phpstan/phpstan-phpunit": "^2.1.8",
-        "vimeo/psalm": "^6.21.4",
+        "vimeo/psalm": "^7.28.0",
         "roave/backward-compatibility-check": "^8.27.0"
     },
     "config": {
