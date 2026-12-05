@@ -5,7 +5,7 @@
     "require": {
         "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
         "ext-json": "*",
-        "jetbrains/phpstorm-stubs": "2026.3",
+        "jetbrains/phpstorm-stubs": "2026.3.1",
         "nikic/php-parser": "^5.10.0"
     },
     "authors": [
@@ -33,7 +33,7 @@
     ],
     "require-dev": {
         "phpbench/phpbench": "^1.7.1",
-        "phpunit/phpunit": "^13.4.8"
+        "phpunit/phpunit": "^13.5.1"
     },
     "autoload": {
         "psr-4": {

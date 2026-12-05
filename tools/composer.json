@@ -1,9 +1,9 @@
 {
     "require": {
         "doctrine/coding-standard": "^14.0.0",
-        "infection/infection": "^0.35.14",
-        "phpstan/phpstan": "^2.3.7",
-        "phpstan/phpstan-phpunit": "^2.1.4",
+        "infection/infection": "^0.35.15",
+        "phpstan/phpstan": "^2.4.0",
+        "phpstan/phpstan-phpunit": "^2.1.8",
         "vimeo/psalm": "^6.21.4",
         "roave/backward-compatibility-check": "^8.27.0"
     },

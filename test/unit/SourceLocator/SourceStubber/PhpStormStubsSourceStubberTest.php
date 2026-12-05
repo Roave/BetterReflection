@@ -1108,8 +1108,6 @@ class PhpStormStubsSourceStubberTest extends TestCase
         return [
             [PDO::class, 'PARAM_BOOL', 70000, false],
             [PDO::class, 'PARAM_BOOL', 80000, false],
-            [PDO::class, 'PGSQL_ASSOC', 70000, true],
-            [PDO::class, 'PGSQL_ASSOC', 80000, true],
         ];
     }
 
