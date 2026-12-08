@@ -34,7 +34,7 @@
     "require-dev": {
         "phpbench/phpbench": "^1.7.1",
         "phpunit/phpunit": "^13.5.1",
-        "boundwize/structarmed": "^0.21.7"
+        "boundwize/structarmed": "^0.22.25"
     },
     "autoload": {
         "psr-4": {

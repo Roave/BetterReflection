@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "894f3a1ce1b40f49ec3d8b64b47722eb",
+    "content-hash": "2d6b692f3e73e71ff132d5466ab17ca0",
     "packages": [
         {
             "name": "jetbrains/phpstorm-stubs",
@@ -186,16 +186,16 @@
         },
         {
             "name": "boundwize/structarmed",
-            "version": "0.21.30",
+            "version": "0.22.25",
             "source": {
                 "type": "git",
                 "url": "https://github.com/boundwize/structarmed.git",
-                "reference": "5c7594f1de086f795a3e62f6a1e06cf87a14352d"
+                "reference": "5604083a7ca000b18ddebd714c260645e8ee0261"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/boundwize/structarmed/zipball/5c7594f1de086f795a3e62f6a1e06cf87a14352d",
-                "reference": "5c7594f1de086f795a3e62f6a1e06cf87a14352d",
+                "url": "https://api.github.com/repos/boundwize/structarmed/zipball/5604083a7ca000b18ddebd714c260645e8ee0261",
+                "reference": "5604083a7ca000b18ddebd714c260645e8ee0261",
                 "shasum": ""
             },
             "require": {
@@ -233,7 +233,7 @@
                     "role": "Developer"
                 }
             ],
-            "description": "Configurable PHP architecture guards — define your layers and rules, then keep them enforced",
+            "description": "Ultra-fast configurable PHP architecture guards — define your layers and rules, then keep them enforced",
             "homepage": "https://github.com/boundwize/structarmed",
             "keywords": [
                 "Enforcement",
@@ -241,6 +241,8 @@
                 "architecture",
                 "ddd",
                 "dev",
+                "fast",
+                "fixer",
                 "layer",
                 "mvc",
                 "psr1",
@@ -252,7 +254,7 @@
             ],
             "support": {
                 "issues": "https://github.com/boundwize/structarmed/issues",
-                "source": "https://github.com/boundwize/structarmed/tree/0.21.30"
+                "source": "https://github.com/boundwize/structarmed/tree/0.22.25"
             },
             "funding": [
                 {
@@ -260,8 +262,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-22T00:59:45+00:00",
-            "published-time": "2026-11-22T01:00:10+00:00"
+            "time": "2026-12-04T23:56:46+00:00",
+            "published-time": "2026-12-04T23:57:09+00:00"
         },
         {
             "name": "doctrine/annotations",
