@@ -3,7 +3,7 @@
         "doctrine/coding-standard": "^14.0.0",
         "infection/infection": "^0.35.15",
         "phpstan/phpstan": "^2.4.0",
-        "phpstan/phpstan-phpunit": "^2.1.10",
+        "phpstan/phpstan-phpunit": "^2.1.11",
         "vimeo/psalm": "^6.21.4",
         "roave/backward-compatibility-check": "^8.27.0"
     },
