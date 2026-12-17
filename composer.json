@@ -33,7 +33,7 @@
     ],
     "require-dev": {
         "phpbench/phpbench": "^1.7.1",
-        "phpunit/phpunit": "^13.5.2"
+        "phpunit/phpunit": "^13.5.4"
     },
     "autoload": {
         "psr-4": {
