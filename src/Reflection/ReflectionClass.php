@@ -414,7 +414,7 @@ class ReflectionClass implements Reflection
         }
 
         if ($this->traitsData['aliases'] !== []) {
-            $traits = array_combine($this->traitClassNames, $this->getTraits());
+            $traits = $this->getTraitsByLowerCasedName();
 
             foreach ($this->traitsData['aliases'] as $traitClassName => $traitAliasDefinitions) {
                 foreach ($traitAliasDefinitions as $traitAliasDefinition) {
@@ -422,7 +422,7 @@ class ReflectionClass implements Reflection
                         continue;
                     }
 
-                    if (! $traits[$traitClassName]->hasMethod($traitAliasDefinition['method'])) {
+                    if (! $traits[strtolower($traitClassName)]->hasMethod($traitAliasDefinition['method'])) {
                         continue;
                     }
 
@@ -1302,6 +1302,12 @@ class ReflectionClass implements Reflection
         );
     }
 
+    /** @return array<lowercase-string, ReflectionClass> */
+    private function getTraitsByLowerCasedName(): array
+    {
+        return array_combine(array_map(strtolower(...), $this->traitClassNames), $this->getTraits());
+    }
+
     /**
      * @param list<class-string> $interfaceClassNames
      *
@@ -1414,12 +1420,12 @@ class ReflectionClass implements Reflection
             return [];
         }
 
-        $traits       = array_combine($this->traitClassNames, $this->getTraits());
+        $traits       = $this->getTraitsByLowerCasedName();
         $traitAliases = [];
 
         foreach ($this->traitsData['aliases'] as $traitClassName => $traitAliasDefinitions) {
             foreach ($traitAliasDefinitions as $traitAliasDefinition) {
-                if (! $traits[$traitClassName]->hasMethod($traitAliasDefinition['method'])) {
+                if (! $traits[strtolower($traitClassName)]->hasMethod($traitAliasDefinition['method'])) {
                     continue;
                 }
 
