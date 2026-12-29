@@ -25,7 +25,10 @@ use function func_num_args;
 use function sprintf;
 use function strtolower;
 
-/** @psalm-suppress PropertyNotSetInConstructor */
+/**
+ * @template-extends CoreReflectionObject<object>
+ * @psalm-suppress PropertyNotSetInConstructor
+ */
 final class ReflectionObject extends CoreReflectionObject
 {
     public function __construct(private BetterReflectionObject $betterReflectionObject)
