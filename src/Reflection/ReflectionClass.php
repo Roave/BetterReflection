@@ -119,7 +119,7 @@ class ReflectionClass implements Reflection
     private array $immediateMethods;
 
     /** @var array{
-     *     aliases: array<trait-string, list<array{alias: non-empty-string, method: non-empty-string, hash: non-empty-string}>>,
+     *     aliases: array<trait-string, list<array{alias: non-empty-string, method: non-empty-string, hash: non-empty-string, modifier: int}>>,
      *     modifiers: array<non-empty-string, int-mask-of<ReflectionMethodAdapter::IS_*>>,
      *     precedences: array<non-empty-string, non-empty-string>,
      *     hashes: array<non-empty-string, non-empty-string>,
@@ -368,22 +368,18 @@ class ReflectionClass implements Reflection
      */
     private function createMethodsFromTrait(ReflectionMethod $method, array $currentMethods): array
     {
-        $methodModifiers      = $method->getModifiers();
         $lowerCasedMethodHash = $this->lowerCasedMethodHash($method->getImplementingClass()->getName(), $method->getName());
 
-        if (array_key_exists($lowerCasedMethodHash, $this->traitsData['modifiers'])) {
-            // PhpParser modifiers are compatible with PHP reflection modifiers
-            if ($this->traitsData['modifiers'][$lowerCasedMethodHash] & Modifiers::VISIBILITY_MASK) {
-                $methodModifiers = ($methodModifiers & ~ Modifiers::VISIBILITY_MASK) | $this->traitsData['modifiers'][$lowerCasedMethodHash];
-            }
-
-            if ($this->traitsData['modifiers'][$lowerCasedMethodHash] & Modifiers::FINAL) {
-                $methodModifiers |= Modifiers::FINAL;
-            }
-        }
-
-        $createMethod = function (string|null $aliasMethodName, int $methodModifiers) use ($method): ReflectionMethod {
+        $createMethod = function (string|null $aliasMethodName, int $modifier) use ($method): ReflectionMethod {
             assert($aliasMethodName === null || $aliasMethodName !== '');
+
+            // Each adaptation starts from the trait method's original modifiers.
+            $methodModifiers = $method->getModifiers();
+            if ($modifier & Modifiers::VISIBILITY_MASK) {
+                $methodModifiers &= ~ Modifiers::VISIBILITY_MASK;
+            }
+
+            $methodModifiers |= $modifier;
 
             /** @var int-mask-of<ReflectionMethodAdapter::IS_*> $methodModifiers */
             $methodModifiers = $methodModifiers;
@@ -397,20 +393,7 @@ class ReflectionClass implements Reflection
             ! array_key_exists($lowerCasedMethodHash, $this->traitsData['precedences'])
             && ! array_key_exists($lowerCasedMethodHash, $currentMethods)
         ) {
-            $modifiersUsedWithAlias = false;
-
-            foreach ($this->traitsData['aliases'] as $traitAliasDefinitions) {
-                foreach ($traitAliasDefinitions as $traitAliasDefinition) {
-                    if ($lowerCasedMethodHash === $traitAliasDefinition['hash']) {
-                        $modifiersUsedWithAlias = true;
-                        break;
-                    }
-                }
-            }
-
-            // Modifiers used with alias -> copy method with original modifiers (will be added later with the alias name and new modifiers)
-            // Modifiers not used with alias -> add method with new modifiers
-            $methods[] = $createMethod($method->getAliasName(), $modifiersUsedWithAlias ? $method->getModifiers() : $methodModifiers);
+            $methods[] = $createMethod($method->getAliasName(), $this->traitsData['modifiers'][$lowerCasedMethodHash] ?? 0);
         }
 
         if ($this->traitsData['aliases'] !== []) {
@@ -426,7 +409,7 @@ class ReflectionClass implements Reflection
                         continue;
                     }
 
-                    $methods[] = $createMethod($traitAliasDefinition['alias'], $methodModifiers);
+                    $methods[] = $createMethod($traitAliasDefinition['alias'], $traitAliasDefinition['modifier']);
                 }
             }
         }
@@ -1476,7 +1459,7 @@ class ReflectionClass implements Reflection
      *   //   ['MyTrait1::foo' => 'MyTrait2::foo']
      *
      * @return array{
-     *     aliases: array<trait-string, list<array{alias: non-empty-string, method: non-empty-string, hash: non-empty-string}>>,
+     *     aliases: array<trait-string, list<array{alias: non-empty-string, method: non-empty-string, hash: non-empty-string, modifier: int}>>,
      *     modifiers: array<non-empty-string, int-mask-of<ReflectionMethodAdapter::IS_*>>,
      *     precedences: array<non-empty-string, non-empty-string>,
      *     hashes: array<non-empty-string, non-empty-string>,
@@ -1506,14 +1489,14 @@ class ReflectionClass implements Reflection
      *
      * @param array<array-key, Node\Name> $usedTraits
      * @param array{
-     *     aliases: array<trait-string, list<array{alias: non-empty-string, method: non-empty-string, hash: non-empty-string}>>,
+     *     aliases: array<trait-string, list<array{alias: non-empty-string, method: non-empty-string, hash: non-empty-string, modifier: int}>>,
      *     modifiers: array<non-empty-string, int-mask-of<ReflectionMethodAdapter::IS_*>>,
      *     precedences: array<non-empty-string, non-empty-string>,
      *     hashes: array<non-empty-string, non-empty-string>,
      * } $traitsData
      *
      * @return array{
-     *     aliases: array<trait-string, list<array{alias: non-empty-string, method: non-empty-string, hash: non-empty-string}>>,
+     *     aliases: array<trait-string, list<array{alias: non-empty-string, method: non-empty-string, hash: non-empty-string, modifier: int}>>,
      *     modifiers: array<non-empty-string, int-mask-of<ReflectionMethodAdapter::IS_*>>,
      *     precedences: array<non-empty-string, non-empty-string>,
      *     hashes: array<non-empty-string, non-empty-string>,
@@ -1528,7 +1511,7 @@ class ReflectionClass implements Reflection
             $traitsData['hashes'][$lowerCasedMethodHash] = $methodHash;
 
             if ($adaptation instanceof Node\Stmt\TraitUseAdaptation\Alias) {
-                if ($adaptation->newModifier !== null) {
+                if ($adaptation->newName === null && $adaptation->newModifier !== null) {
                     /** @var int-mask-of<ReflectionMethodAdapter::IS_*> $modifier */
                     $modifier                                       = $adaptation->newModifier;
                     $traitsData['modifiers'][$lowerCasedMethodHash] = $modifier;
@@ -1543,6 +1526,7 @@ class ReflectionClass implements Reflection
                         'alias' => $adaptation->newName->name,
                         'method' => $adaptation->method->toString(),
                         'hash' => $lowerCasedMethodHash,
+                        'modifier' => $adaptation->newModifier ?? 0,
                     ];
                 }
             } elseif ($adaptation instanceof Node\Stmt\TraitUseAdaptation\Precedence) {

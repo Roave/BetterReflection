@@ -1570,6 +1570,33 @@ PHP;
         ], $classInfo->getTraitAliases());
     }
 
+    public function testTraitMethodModifiersAreIndependentOfAliases(): void
+    {
+        $phpCode = <<<'PHP'
+<?php
+    trait Checks {
+        public static function run() {}
+    }
+
+    class Runner {
+        use Checks {
+            run as private;
+            run as protected hidden;
+            run as again;
+            run as final last;
+        }
+    }
+PHP;
+
+        $reflector = new DefaultReflector(new StringSourceLocator($phpCode, $this->astLocator));
+        $classInfo = $reflector->reflectClass('Runner');
+
+        self::assertSame(CoreReflectionMethod::IS_PRIVATE | CoreReflectionMethod::IS_STATIC, $classInfo->getMethod('run')->getModifiers());
+        self::assertSame(CoreReflectionMethod::IS_PROTECTED | CoreReflectionMethod::IS_STATIC, $classInfo->getMethod('hidden')->getModifiers());
+        self::assertSame(CoreReflectionMethod::IS_PUBLIC | CoreReflectionMethod::IS_STATIC, $classInfo->getMethod('again')->getModifiers());
+        self::assertSame(CoreReflectionMethod::IS_PUBLIC | CoreReflectionMethod::IS_STATIC | CoreReflectionMethod::IS_FINAL, $classInfo->getMethod('last')->getModifiers());
+    }
+
     public function testGetMethodsWithTraitAliases(): void
     {
         $phpCode = <<<'PHP'
