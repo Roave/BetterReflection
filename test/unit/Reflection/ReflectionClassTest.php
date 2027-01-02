@@ -16,6 +16,7 @@ use PhpParser\Node\Stmt\Class_;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Qux;
 use ReflectionClass as CoreReflectionClass;
@@ -2576,6 +2577,36 @@ PHP;
 
         $reflection = (new DefaultReflector(new StringSourceLocator($php, $this->astLocator)))->reflectClass('HelloWorld');
         self::assertTrue($reflection->hasMethod('myRenamedMethod'));
+    }
+
+    #[TestWith(['use Bar { BAR::foo as protected renamed; }', 'BAR::foo'])]
+    #[TestWith(['use BAR { Bar::foo as protected renamed; }', 'Bar::foo'])]
+    #[TestWith(['use Bar, Boo { BAR::foo insteadof BOO; BOO::foo as protected renamed; }', 'BOO::foo'])]
+    public function testTraitAliasWithTraitNameInWrongCase(string $traitUse, string $expectedOriginalMethod): void
+    {
+        $php = <<<PHP
+<?php
+
+trait Bar {
+    public function foo() {}
+}
+
+trait Boo {
+    public function foo() {}
+}
+
+class Foo
+{
+    {$traitUse}
+}
+PHP;
+
+        $foo = (new DefaultReflector(new StringSourceLocator($php, $this->astLocator)))->reflectClass('Foo');
+
+        self::assertCount(2, $foo->getMethods());
+        self::assertTrue($foo->getMethod('foo')->isPublic());
+        self::assertTrue($foo->getMethod('renamed')->isProtected());
+        self::assertSame(['renamed' => $expectedOriginalMethod], $foo->getTraitAliases());
     }
 
     public function testTraitSeparateUsesWithMethodRename(): void
